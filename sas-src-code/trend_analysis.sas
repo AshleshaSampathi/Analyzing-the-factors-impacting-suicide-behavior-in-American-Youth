@@ -46,30 +46,6 @@ T3Q = 0.5455447;
 END;
 run;
 
-DATA VARSET; 
-SET yrbs.sadc_2017_district; /* Testing for linearity to the left of the joinpoint. */
- IF (YEAR=2007 OR YEAR=2009 OR YEAR=2011 OR YEAR=2013 OR YEAR=2015 OR YEAR=2017);
- IF YEAR=2007 THEN 
- T3L_L=-0.597614;
- 
-ELSE IF YEAR=2009 THEN 
-T3L_L=-0.358569;
-
-ELSE IF YEAR=2011 THEN 
-T3L_L=-0.119523; 
-
-ELSE IF YEAR=2013 THEN 
-T3L_L= 0.119523;
-
-ELSE IF YEAR=2015 THEN 
-T3L_L= 0.3585686; 
-
-ELSE IF YEAR=2017 THEN 
-T3L_L= 0.5976143; 
-
-
-run;
-
 /* Table 1: Depressed trend */
 proc surveylogistic data = varset;
 CLASS SEX RACE4 GRADE YEAR SURVYEAR;
